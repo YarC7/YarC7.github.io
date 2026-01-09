@@ -20,94 +20,125 @@ interface Repository {
     forkCount: number;
 }
 
-interface GitHubResponse {
-    data: {
-        user: {
-            pinnedItems: {
-                nodes: Repository[];
-            };
-        };
-    };
-}
 
 export default function ProjectGrid() {
     const [projects, setProjects] = useState<Repository[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    const GITHUB_TOKEN = process.env.NEXT_PUBLIC_GITHUB_TOKEN;
-    const GITHUB_USERNAME = process.env.NEXT_PUBLIC_GITHUB_USERNAME || 'YarC7';
-
     useEffect(() => {
         fetchPinnedRepos();
     }, []);
 
     const fetchPinnedRepos = async () => {
-        if (!GITHUB_TOKEN) {
-            setError('GitHub token not configured. Please add NEXT_PUBLIC_GITHUB_TOKEN to .env.local');
-            setLoading(false);
-            return;
-        }
-
         try {
-            // GitHub GraphQL API query
-            const query = `
-        query {
-          user(login: "${GITHUB_USERNAME}") {
-            pinnedItems(first: 6, types: REPOSITORY) {
-              nodes {
-                ... on Repository {
-                  id
-                  name
-                  description
-                  url
-                  homepageUrl
-                  repositoryTopics(first: 10) {
-                    nodes {
-                      topic {
-                        name
-                      }
-                    }
-                  }
-                  primaryLanguage {
-                    name
-                    color
-                  }
-                  stargazerCount
-                  forkCount
-                }
-              }
-            }
-          }
-        }
-      `;
+            const GITHUB_USERNAME = 'YarC7';
 
-            const response = await fetch('https://api.github.com/graphql', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `bearer ${GITHUB_TOKEN}`,
-                },
-                body: JSON.stringify({ query }),
-            });
+            // Use REST API instead of GraphQL - it works without authentication for public repos
+            const response = await fetch(
+                `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`,
+                {
+                    headers: {
+                        'Accept': 'application/vnd.github.v3+json',
+                    },
+                }
+            );
 
             if (!response.ok) {
                 throw new Error(`GitHub API error: ${response.status}`);
             }
 
-            const data: GitHubResponse = await response.json();
+            const repos = await response.json();
 
-            if (data.data?.user?.pinnedItems?.nodes) {
-                setProjects(data.data.user.pinnedItems.nodes);
+            // Get the top 6 repositories (sorted by stars, excluding forks)
+            const sortedRepos = repos
+                .filter((repo: any) => !repo.fork)
+                .sort((a: any, b: any) => b.stargazers_count - a.stargazers_count)
+                .slice(0, 6);
+
+            // Fetch topics for each repo
+            const reposWithTopics = await Promise.all(
+                sortedRepos.map(async (repo: any) => {
+                    try {
+                        const topicsResponse = await fetch(repo.url, {
+                            headers: {
+                                'Accept': 'application/vnd.github.mercy-preview+json',
+                            },
+                        });
+                        const repoDetails = await topicsResponse.json();
+
+                        return {
+                            id: repo.id.toString(),
+                            name: repo.name,
+                            description: repo.description,
+                            url: repo.html_url,
+                            homepageUrl: repo.homepage,
+                            repositoryTopics: {
+                                nodes: (repoDetails.topics || []).map((topic: string) => ({
+                                    topic: { name: topic }
+                                }))
+                            },
+                            primaryLanguage: repo.language ? {
+                                name: repo.language,
+                                color: getLanguageColor(repo.language)
+                            } : null,
+                            stargazerCount: repo.stargazers_count,
+                            forkCount: repo.forks_count,
+                        };
+                    } catch (err) {
+                        return {
+                            id: repo.id.toString(),
+                            name: repo.name,
+                            description: repo.description,
+                            url: repo.html_url,
+                            homepageUrl: repo.homepage,
+                            repositoryTopics: { nodes: [] },
+                            primaryLanguage: repo.language ? {
+                                name: repo.language,
+                                color: getLanguageColor(repo.language)
+                            } : null,
+                            stargazerCount: repo.stargazers_count,
+                            forkCount: repo.forks_count,
+                        };
+                    }
+                })
+            );
+
+            if (reposWithTopics.length > 0) {
+                setProjects(reposWithTopics);
             } else {
-                setError('No pinned repositories found');
+                setError('No repositories found');
             }
         } catch (err) {
-            console.error('Error fetching pinned repos:', err);
+            console.error('Error fetching repos:', err);
             setError(err instanceof Error ? err.message : 'Failed to load projects');
         } finally {
             setLoading(false);
         }
+    };
+
+    // Helper function to get language colors
+    const getLanguageColor = (language: string): string => {
+        const colors: Record<string, string> = {
+            'JavaScript': '#f1e05a',
+            'TypeScript': '#3178c6',
+            'Python': '#3572A5',
+            'Java': '#b07219',
+            'C++': '#f34b7d',
+            'C': '#555555',
+            'C#': '#178600',
+            'PHP': '#4F5D95',
+            'Ruby': '#701516',
+            'Go': '#00ADD8',
+            'Rust': '#dea584',
+            'Swift': '#ffac45',
+            'Kotlin': '#A97BFF',
+            'HTML': '#e34c26',
+            'CSS': '#563d7c',
+            'Vue': '#41b883',
+            'React': '#61dafb',
+        };
+        return colors[language] || '#858585';
     };
 
     if (loading) {
