@@ -4,29 +4,29 @@ export default function Footer() {
             <div className="container mx-auto px-6">
                 <div className="flex flex-col md:flex-row items-center justify-between gap-4">
                     {/* Copyright */}
-                    <div className="text-sm text-white/60 flex items-center gap-1">
-                        <span>© 2024 Built with</span>
+                    <div className="text-sm text-foreground flex items-center gap-1">
+                        <span>© 2025 Built with</span>
                         <svg className="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
                         </svg>
                         <span>by Cray</span>
                     </div>
 
-                    {/* Links */}
+                    {/* Links
                     <div className="flex items-center gap-6">
                         <a
                             href="#uses"
-                            className="text-sm text-white/60 hover:text-accent transition-colors"
+                            className="text-sm text-foreground hover:text-accent transition-colors"
                         >
                             Uses
                         </a>
                         <a
                             href="#tech-stack"
-                            className="text-sm text-white/60 hover:text-accent transition-colors"
+                            className="text-sm text-foreground hover:text-accent transition-colors"
                         >
                             Tech Stack
                         </a>
-                        {/* Social Icons */}
+                        Social Icons
                         <div className="flex items-center gap-3">
                             <a
                                 href="https://github.com"
@@ -51,7 +51,7 @@ export default function Footer() {
                                 </svg>
                             </a>
                         </div>
-                    </div>
+                    </div> */}
                 </div>
             </div>
         </footer>
