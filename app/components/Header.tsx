@@ -17,14 +17,14 @@ export default function Header() {
           <div className="flex items-center gap-8">
             {/* Links */}
             <div className="hidden md:flex items-center gap-6">
-              <Link 
-                href="#resume" 
+              <Link
+                href="/resume"
                 className="text-sm font-medium text-white hover:text-accent transition-colors tracking-wide"
               >
                 RESUME
               </Link>
-              <Link 
-                href="#contact" 
+              <Link
+                href="/#contact"
                 className="text-sm font-medium text-white hover:text-accent transition-colors tracking-wide"
               >
                 CONTACT
