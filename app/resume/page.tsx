@@ -13,10 +13,10 @@ export default function ResumePage() {
                         {/* Page Header */}
                         <div className="mb-12 fade-in-up">
                             <h1 className="text-5xl md:text-6xl font-bold mb-6">
-                                My Resume / CV
+                                My Resume
                             </h1>
-                            <p className="text-lg text-white/80 max-w-2xl mb-8">
-                                I&apos;m a highly skilled full-stack engineer with more than 8 years of
+                            <p className="text-lg text-foreground/80 max-w-2xl mb-8">
+                                I&apos;m a highly skilled full-stack engineer with more than 2 years of
                                 experience in building web applications. On this page, you can learn
                                 more about my knowledge stack and my previous work experience.
                             </p>

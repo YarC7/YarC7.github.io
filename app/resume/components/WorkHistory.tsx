@@ -53,8 +53,8 @@ export default function WorkHistory() {
 
     return (
         <section className="mb-16 fade-in-up delay-200">
-            <h2 className="text-3xl font-bold mb-4">Work History</h2>
-            <p className="text-white/70 mb-8 max-w-2xl">
+            <h2 className="text-3xl font-bold mb-4 text-foreground">Work History</h2>
+            <p className="text-foreground/70 mb-8 max-w-2xl">
                 Below you will find a summary of my past employment experience.
                 Additionally, if you require, you can{' '}
                 <a href="#" className="text-accent hover:text-accent-hover underline transition-colors">
@@ -66,13 +66,13 @@ export default function WorkHistory() {
                 {experiences.map((exp, index) => (
                     <div
                         key={index}
-                        className="relative pl-8 border-l-2 border-white/10 hover:border-accent/50 
+                        className="relative pl-8 border-l-2 border-foreground/10 hover:border-accent/50 
                        transition-all duration-300 fade-in-up"
                         style={{ animationDelay: `${index * 0.1 + 0.3}s` }}
                     >
                         {/* Timeline dot */}
                         <div className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-accent 
-                            border-4 border-[#0a1628] group-hover:scale-110 transition-transform">
+                            border-4 border-background group-hover:scale-110 transition-transform">
                         </div>
 
                         {/* Content */}
@@ -82,17 +82,17 @@ export default function WorkHistory() {
                                 <div className="flex items-start gap-3 mb-2">
                                     <span className="text-2xl">{exp.icon}</span>
                                     <div className="flex-1">
-                                        <h3 className="text-xl font-bold text-white mb-1">
+                                        <h3 className="text-xl font-bold text-foreground mb-1">
                                             {exp.title}
                                         </h3>
-                                        <div className="flex flex-wrap items-center gap-2 text-sm text-white/60">
+                                        <div className="flex flex-wrap items-center gap-2 text-sm text-foreground/60">
                                             <span className="font-medium text-accent">{exp.company}</span>
                                             <span>•</span>
                                             <span>{exp.location}</span>
                                             <span>•</span>
                                             <span>{exp.type}</span>
                                         </div>
-                                        <div className="text-sm text-white/50 mt-1">
+                                        <div className="text-sm text-foreground/50 mt-1">
                                             {exp.period}
                                         </div>
                                     </div>
@@ -100,7 +100,7 @@ export default function WorkHistory() {
                             </div>
 
                             {/* Responsibilities */}
-                            <ul className="space-y-2 text-white/70">
+                            <ul className="space-y-2 text-foreground/70">
                                 {exp.responsibilities.map((resp, idx) => (
                                     <li key={idx} className="flex gap-3">
                                         <span className="text-accent mt-1.5">•</span>
