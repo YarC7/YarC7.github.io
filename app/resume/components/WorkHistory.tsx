@@ -57,7 +57,7 @@ export default function WorkHistory() {
             <p className="text-foreground/70 mb-8 max-w-2xl">
                 Below you will find a summary of my past employment experience.
                 Additionally, if you require, you can{' '}
-                <a href="#" className="text-accent hover:text-accent-hover underline transition-colors">
+                <a href="https://drive.google.com/file/d/1EvmTsjSR6HwLWFRHFM9HsjRMinxXvFKi/view?usp=sharing" className="text-accent hover:text-accent-hover underline transition-colors">
                     download my resume 📄
                 </a>
             </p>
